@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <!-- ========================================================================= -->
+  <!-- BÖLÜM 1: META BİLGİLERİ, YAZI TİPLERİ, STİL DOSYASI VE SUPABASE CDN      -->
+  <!-- ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. JAK's Smash Burger – Malmö</title>
+  <meta
+    name="description"
+    content="Malmös krispigaste smash burgare på 100 % svenskt nötkött, mjukt potatisbröd och hemlagad JAK-sås."
+  />
+  <meta property="og:title" content="Mr. JAK's Smash Burger – Malmö" />
+  <meta
+    property="og:description"
+    content="Malmös krispigaste smash burgare på 100 % svenskt nötkött, mjukt potatisbröd och hemlagad JAK-sås."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Karakterli Başlık (Oswald) + Modern Gövde (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Harici CSS Dosyası -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Supabase JS v2 CDN (Canlı menü ve sipariş/kasa entegrasyonu için) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+  <!-- ========================================================================= -->
+  <!-- BÖLÜM 2: SEMANTİK HTML5 YAPISI                                           -->
+  <!-- ========================================================================= -->
+
+  <!-- Sabit Cam Efektli Üst Menü -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Mr. JAK's Smash Burger – Startsida">
+        MR. <span>JAK'S</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Huvudnavigation">
+        <a href="#meny" class="nav-link">Meny</a>
+        <a href="#hantverk" class="nav-link">Vårt Hantverk</a>
+        <a href="#hitta-hit" class="nav-link">Hitta Hit &amp; Öppettider</a>
+        <a href="#faq" class="nav-link">Vanliga Frågor</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="open-cart-btn"
+          class="cart-trigger"
+          aria-label="Öppna beställning och varukorg"
+        >
+          <span>Beställning</span>
+          <span id="header-cart-count" class="cart-count tabular-nums">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Öppna mobilmeny"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobil Navigasyon Çekmecesi -->
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Mobilnavigation">
+    <a href="#meny" class="mobile-nav-link">Meny</a>
+    <a href="#hantverk" class="mobile-nav-link">Vårt Hantverk</a>
+    <a href="#hitta-hit" class="mobile-nav-link">Hitta Hit &amp; Öppettider</a>
+    <a href="#faq" class="mobile-nav-link">Vanliga Frågor</a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero Alanı -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img
+          src="assets/images/hero_smash_burger_1796990172126.jpg"
+          alt="Dubbel smash burgare med krispiga karamelliserade kanter, smält cheddar och hemlagad JAK-sås"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-kicker">Limvägen 2  Arlöv </p>
+          <h1 id="hero-heading" class="hero-title">MALMÖS KRISPIGASTE SMASH BURGARE.</h1>
+          <p class="hero-lead">
+            100 % svenskt nötkött pressat mot ett glödhett stekbord, serverat i mjukt rostat potatisbröd med smält lagrad cheddar och vår hemlagade JAK-sås.
+          </p>
+          <div class="hero-actions">
+            <button type="button" id="hero-order-btn" class="btn-primary">
+              Lägg Beställning
+            </button>
+            <a href="#meny" class="btn-secondary">
+              Utforska Menyn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öne Çıkan Canlı Vurgu Şeridi -->
+    <section class="highlights-strip" aria-label="Våra kvalitetslöften">
+      <div class="container">
+        <div class="highlights-grid">
+          <article class="highlight-cell">
+            <span class="highlight-num tabular-nums">01</span>
+            <h2 class="highlight-title">Nymalen Svensk Högrev</h2>
+            <p class="highlight-desc">Färskmalet varje morgon från utvalda gårdar i Skåne med optimal fetthalt.</p>
+          </article>
+
+          <article class="highlight-cell">
+            <span class="highlight-num tabular-nums">02</span>
+            <h2 class="highlight-title">250°C Karamelliserad Yta</h2>
+            <p class="highlight-desc">Hög värme och hårt tryck skapar vår karaktäristiska spetskantade skorpa.</p>
+          </article>
+
+          <article class="highlight-cell">
+            <span class="highlight-num tabular-nums">03</span>
+            <h2 class="highlight-title">Tillagat på 8–12 Minuter</h2>
+            <p class="highlight-desc">Varje burgare smashas på beställning och serveras rykande varm.</p>
+          </article>
+
+          <article class="highlight-cell">
+            <span class="highlight-num tabular-nums">04</span>
+            <h2 class="highlight-title">Smidig Upphämtning</h2>
+            <p class="highlight-desc">Beställ direkt via menyn och hämta upp utan kö vid Triangeln.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtrelenebilir Dinamik Menü -->
+    <section id="meny" class="section" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">Färskt från stekbordet</p>
+            <h2 id="menu-heading" class="section-title">VÅR MENY</h2>
+          </div>
+          <p class="section-subtitle">
+            Allt tillagas på beställning. Anpassa lök, såser och extra tillbehör på varje produkt och skicka till köket.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrera menykategorier">
+          <button type="button" class="filter-tab is-active" data-category="Alla" role="tab" aria-selected="true">Alla</button>
+          <button type="button" class="filter-tab" data-category="Smash Burgare" role="tab" aria-selected="false">Smash Burgare</button>
+          <button type="button" class="filter-tab" data-category="Loaded Fries" role="tab" aria-selected="false">Loaded Fries</button>
+          <button type="button" class="filter-tab" data-category="Tillbehör & Såser" role="tab" aria-selected="false">Tillbehör &amp; Såser</button>
+          <button type="button" class="filter-tab" data-category="Shakes & Dryck" role="tab" aria-selected="false">Shakes &amp; Dryck</button>
+        </div>
+
+        <div id="menu-grid" class="menu-grid" aria-live="polite">
+          <div class="menu-status">Laddar menyn…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vårt Hantverk (Lezzet Sırrımız) -->
+    <section id="hantverk" class="section section-divider craft-section" aria-labelledby="craft-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">Skånsk råvara möter gatumat</p>
+            <h2 id="craft-heading" class="section-title">VÅRT HANTVERK</h2>
+          </div>
+          <p class="section-subtitle">
+            Inga genvägar, inga frysta puckar. Tre enkla principer styr varje burgare som lämnar vårt kök i Malmö.
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-step reveal">
+            <span class="craft-index tabular-nums">01.</span>
+            <h3 class="craft-title">Svenskt Nötkött</h3>
+            <p class="craft-text">
+              Vi använder enbart färskmald svensk högrev från skånska gårdar. Med exakt balans mellan magert kött och marmorerat fett blir varje tugga saftig och smakrik.
+            </p>
+          </article>
+
+          <article class="craft-step reveal">
+            <span class="craft-index tabular-nums">02.</span>
+            <h3 class="craft-title">Krispig Smash-Yta</h3>
+            <p class="craft-text">
+              Varje 90-gramspuck pressas hårt mot ett 250 grader varmt stålbord. På under två minuter uppstår en tunn, krispig och djupt karamelliserad Maillard-skorpa.
+            </p>
+          </article>
+
+          <article class="craft-step reveal">
+            <span class="craft-index tabular-nums">03.</span>
+            <h3 class="craft-title">Hemlagad JAK-Sås</h3>
+            <p class="craft-text">
+              Vår signatursås vispas från grunden varje morgon med rostad vitlök, finhackad dillgurka, dijonsenap och rökig paprika. Allt omsluts av ångat, smörrostat potatisbröd.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular (Vanliga Frågor) -->
+    <section id="faq" class="section section-divider" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">Bra att veta innan besöket</p>
+            <h2 id="faq-heading" class="section-title">VANLIGA FRÅGOR</h2>
+          </div>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Varifrån kommer ert kött och är det färskmalet?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Allt vårt nötkött är 100 % svenskt från utvalda gårdar i Skåne. Vi maler högreven färsk varje morgon och fryser aldrig våra burgerpuckar.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Finns det vegetariska eller glutenfria alternativ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Ja! Vår Green Crispy Smash är ett populärt vegetariskt alternativ som kan göras helt vegansk på förfrågan. Vi erbjuder även glutenfritt potatisbröd till samtliga burgare utan extra kostnad.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Hur lång tid tar en förbeställning för upphämtning?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Normal tillagningstid är 8 till 12 minuter. Under fredags- och lördagskvällar rekommenderar vi att du lägger din beställning i förväg via knappen "Beställning" uppe till höger.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Hur tar man sig lättast till er i Malmö?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              Vi ligger på Limvägen 2 i Arlöv , bara två minuters promenad från Triangelns station (Citytunneln) och nära cykelparkering längs gågatan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Malmö Konum, Çalışma Saatleri & İletişim / Ön Sipariş Formu -->
+    <section id="hitta-hit" class="section section-divider craft-section" aria-labelledby="location-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-kicker">Besök oss i centrala Malmö</p>
+            <h2 id="location-heading" class="section-title">HITTA HIT &amp; ÖPPETTIDER</h2>
+          </div>
+          <p class="section-subtitle">
+            Drop-in gäller alltid för våra sittplatser. Planerar ni större sällskap, catering eller vill meddela upphämtningstid? Skicka en förfrågan här.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-card reveal">
+            <div class="info-columns">
+              <div>
+                <h3 class="info-heading">Adress &amp; Kontakt</h3>
+                <ul class="info-list">
+                  <li><strong>Mr. JAK's Smash Burger</strong></li>
+                  <li>Limvägen 2  Arlöv </li>
+                  <li>211 43 Malmö</li>
+                  <li class="tabular-nums">Tel: 040-12 34 56</li>
+                  <li>E-post: hej@mrjaks.se</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="info-heading">Öppettider</h3>
+                <ul class="info-list tabular-nums">
+                  <li class="hours-row"><span>Måndag – Torsdag</span><span>11:00 – 22:00</span></li>
+                  <li class="hours-row"><span>Fredag – Lördag</span><span>11:00 – 00:00</span></li>
+                  <li class="hours-row"><span>Söndag</span><span>12:00 – 21:00</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="map-placeholder" aria-label="Karta över centrala Malmö vid Limvägen 2  Arlöv ">
+              <svg class="map-svg" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="600" height="260" fill="#121212" />
+                <g stroke="#242424" stroke-width="1.5">
+                  <path d="M0 52 L600 52" />
+                  <path d="M0 112 L600 112" />
+                  <path d="M0 176 L600 176" />
+                  <path d="M90 0 L90 260" />
+                  <path d="M210 0 L210 260" />
+                  <path d="M420 0 L420 260" />
+                  <path d="M510 0 L510 260" />
+                </g>
+                <path d="M292 0 L328 260" stroke="#303030" stroke-width="14" />
+                <path d="M292 0 L328 260" stroke="#404040" stroke-width="2" stroke-dasharray="6 6" />
+                <circle cx="315" cy="195" r="24" fill="#1a1a1a" stroke="#383838" stroke-width="2" />
+                <text x="350" y="200" fill="#737373" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Triangeln Stn</text>
+                <text x="115" y="98" fill="#737373" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Davidshallstorg</text>
+                <text x="336" y="42" fill="#737373" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Limvägen 2  Arlöv </text>
+                <g transform="translate(306, 102)">
+                  <circle cx="0" cy="0" r="22" fill="rgba(255, 184, 0, 0.14)" />
+                  <circle cx="0" cy="0" r="9" fill="#FFB800" />
+                  <circle cx="0" cy="0" r="3.5" fill="#0D0D0D" />
+                </g>
+              </svg>
+
+              <div class="map-overlay-bar">
+                <div>
+                  <div class="map-address-label">Limvägen 2  Arlöv </div>
+                  <div class="map-address-sub">2 minuters gångavstånd från Triangeln</div>
+                </div>
+                <button type="button" id="copy-address-btn" class="btn-ghost-sm">
+                  Kopiera adress
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card reveal">
+            <div>
+              <h3 class="info-heading">Förfrågan &amp; Förbeställning</h3>
+              <p class="section-subtitle">
+                Fyll i dina uppgifter så hör vi av oss snabbt. För direkta beställningar kan du även använda varukorgen.
+              </p>
+            </div>
+
+            <form id="contact-form" class="form-stack" novalidate>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Namn</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  class="form-control"
+                  placeholder="T.ex. Erik Lindqvist"
+                  required
+                />
+                <span class="form-error" id="contact-name-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-phone" class="form-label">Telefonnummer</label>
+                <input
+                  type="tel"
+                  id="contact-phone"
+                  name="phone"
+                  class="form-control"
+                  placeholder="070-123 45 67"
+                  required
+                />
+                <span class="form-error" id="contact-phone-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-pickup" class="form-label">Upphämtning / Ärende</label>
+                <select id="contact-pickup" name="pickup" class="form-control">
+                  <option value="Upphämtning idag">Upphämtning idag</option>
+                  <option value="Större sällskap (6+ personer)">Större sällskap (6+ personer)</option>
+                  <option value="Catering &amp; Event i Malmö">Catering &amp; Event i Malmö</option>
+                  <option value="Allmän fråga">Allmän fråga</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Meddelande / Önskemål</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  class="form-control"
+                  placeholder="Skriv önskad upphämtningstid, allergier eller antal personer..."
+                  required
+                ></textarea>
+                <span class="form-error" id="contact-message-error" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                Skicka Meddelande
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" class="brand-logo">MR. <span>JAK'S</span></a>
+
+        <div class="footer-links">
+          <a href="#meny" class="footer-link">Meny</a>
+          <a href="#hantverk" class="footer-link">Vårt Hantverk</a>
+          <a href="#hitta-hit" class="footer-link">Hitta Hit</a>
+          <button type="button" id="open-allergen-btn" class="footer-link">
+            Allergeninformation
+          </button>
+          <a href="#hitta-hit" class="footer-link" data-social="Instagram">Instagram</a>
+          <a href="#hitta-hit" class="footer-link" data-social="TikTok">TikTok</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Mr. JAK's Smash Burger Malmö. Alla rättigheter förbehållna.</p>
+        <p>Limvägen 2, 232 37 Arlöv · Priser i SEK (kr)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ürün Özelleştirme Modalı (Soğan / Malzeme / Sos / Ekstra Seçimi) -->
+  <div
+    id="customize-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="customize-modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p id="customize-modal-category" class="section-kicker">Anpassa din beställning</p>
+          <h2 id="customize-modal-title" class="modal-title">PRODUKTNAMN</h2>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="customize-modal" aria-label="Stäng anpassning">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="customize-modal-desc" class="section-subtitle"></p>
+
+      <div id="customize-options-container" class="customize-sections"></div>
+
+      <div class="subtotal-row" style="padding-top: 8px; border-top: 1px solid var(--border-hairline);">
+        <span class="subtotal-label">Pris per styck</span>
+        <span id="customize-unit-price" class="subtotal-value tabular-nums">0 kr</span>
+      </div>
+
+      <div class="customize-actions">
+        <button type="button" id="customize-confirm-btn" class="btn-primary" style="flex: 1;">
+          Lägg i beställning
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sağdan Açılan Kayar Sepet Çekmecesi (Beställning) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside
+    id="cart-drawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-heading"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <h2 id="drawer-heading" class="drawer-title">DIN BESTÄLLNING</h2>
+      <button type="button" id="close-cart-btn" class="close-btn" aria-label="Stäng varukorg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cart-items-container"></div>
+
+      <!-- Hızlı Çapraz Satış (Sos / İçecek / Patates) -->
+      <div id="cart-upsell-container"></div>
+
+      <form id="checkout-form" class="form-stack" novalidate>
+        <div class="form-group">
+          <span class="form-label">Serveringssätt</span>
+          <div class="pickup-toggle" role="radiogroup" aria-label="Välj serveringssätt">
+            <button type="button" class="pickup-option is-selected" data-pickup="upphamtning" aria-checked="true" role="radio">
+              Hämta i restaurang
+            </button>
+            <button type="button" class="pickup-option" data-pickup="ata_har" aria-checked="false" role="radio">
+              Äta på plats
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="checkout-name" class="form-label">Ditt namn</label>
+          <input
+            type="text"
+            id="checkout-name"
+            class="form-control"
+            placeholder="Namn för beställningen"
+            required
+          />
+          <span class="form-error" id="checkout-name-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="checkout-phone" class="form-label">Mobilnummer (SMS-avisering)</label>
+          <input
+            type="tel"
+            id="checkout-phone"
+            class="form-control"
+            placeholder="070-000 00 00"
+            required
+          />
+          <span class="form-error" id="checkout-phone-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="checkout-note" class="form-label">Kommentar till köket (valfritt)</label>
+          <input
+            type="text"
+            id="checkout-note"
+            class="form-control"
+            placeholder="T.ex. glutenfritt bröd, ingen lök"
+          />
+        </div>
+      </form>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span class="subtotal-label">Totalt att betala</span>
+        <span id="cart-subtotal" class="subtotal-value tabular-nums">0 kr</span>
+      </div>
+      <button type="button" id="submit-order-btn" class="btn-primary">
+        Skicka Beställning
+      </button>
+    </div>
+  </aside>
+
+  <!-- Sipariş Onay Modalı -->
+  <div id="order-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker">Skickad till köket i Malmö</p>
+          <h2 id="order-modal-title" class="modal-title">BESTÄLLNING BEKRÄFTAD</h2>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="order-modal" aria-label="Stäng orderbekräftelse">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="order-code-box">
+        <div>
+          <div style="font-size: 0.75rem; color: var(--text-secondary);">Orderkod</div>
+          <div id="modal-order-code" class="order-code-value tabular-nums">JAK-0000</div>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 0.75rem; color: var(--text-secondary);">Beräknad tid</div>
+          <div style="font-weight: 700; color: var(--text-primary);" class="tabular-nums">10–12 min</div>
+        </div>
+      </div>
+
+      <div id="modal-customer-summary" style="font-size: 0.875rem; color: var(--text-secondary);"></div>
+
+      <ul id="modal-receipt-lines" class="receipt-lines"></ul>
+
+      <div class="subtotal-row">
+        <span class="subtotal-label">Totalt (inkl. moms)</span>
+        <span id="modal-order-total" class="subtotal-value tabular-nums">0 kr</span>
+      </div>
+
+      <div>
+        <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px;">
+          Orderdata (förberedelse för Supabase / kassasystem / kvittoskrivare)
+        </div>
+        <pre id="modal-json-preview" class="json-preview"></pre>
+      </div>
+
+      <button type="button" class="btn-primary" data-close-modal="order-modal">
+        Klar, tillbaka till menyn
+      </button>
+    </div>
+  </div>
+
+  <!-- Alerjen Bilgilendirme Modalı -->
+  <div id="allergen-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="allergen-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker">Innehåll &amp; Råvaror</p>
+          <h2 id="allergen-modal-title" class="modal-title">ALLERGENINFORMATION</h2>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="allergen-modal" aria-label="Stäng allergeninformation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="allergen-list">
+        <li class="allergen-item">
+          <h4>Gluten (Vete)</h4>
+          <p>Finns i vårt rostade potatisbröd samt i panering på krispiga lökringar. Glutenfritt bröd finns alltid som alternativ.</p>
+        </li>
+        <li class="allergen-item">
+          <h4>Mjölkprotein &amp; Laktos</h4>
+          <p>Finns i vår lagrade cheddarost, pepper jack, gruyère, cheddarsås samt våra glass-shakes. Laktosfri ost finns på begäran.</p>
+        </li>
+        <li class="allergen-item">
+          <h4>Ägg &amp; Senap</h4>
+          <p>Ingår i hemlagad JAK-sås, chili-majonnäs och tryffelmajonnäs. Ange allergi i kommentarsfältet vid beställning.</p>
+        </li>
+      </ul>
+
+      <button type="button" class="btn-secondary" data-close-modal="allergen-modal">
+        Stäng fönster
+      </button>
+    </div>
+  </div>
+
+  <!-- Sağ Alt Bildirim Alanı (Toast) -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Harici JavaScript Dosyası -->
+  <script src="app.js"></script>
+</body>
+</html>
